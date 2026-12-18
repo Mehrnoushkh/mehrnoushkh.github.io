@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sea:#1d1d1b;--deep:#121211;--foam:#f4f3ef;--teal:#6b6a64;--coral:#c23b2e;--bg:light-dark(#ffffff,#161615);--alt:light-dark(#f5f5f2,#1e1e1c);--ink:light-dark(#1a1a18,#ecebe6);--mute:light-dark(#5c5b56,#a8a7a0);--line:light-dark(#e2e1dc,#2f2f2c)}
+:root{color-scheme:light dark;--sea:#13294a;--deep:#0a1729;--foam:#f4f3ef;--teal:#6b6a64;--coral:#c23b2e;--bg:light-dark(#ffffff,#161615);--alt:light-dark(#f5f5f2,#1e1e1c);--ink:light-dark(#1a1a18,#ecebe6);--mute:light-dark(#5c5b56,#a8a7a0);--line:light-dark(#e2e1dc,#2f2f2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -40,17 +40,20 @@ nav a:hover{background:#ffffff14}
 <nav><div class="wrap"><b>Mehrnoush Kharghani</b><ul><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
 <style>
-.hero{position:relative;background:var(--deep);color:var(--foam);overflow:hidden;padding:0}
+.hero{position:relative;background:radial-gradient(120% 100% at 78% 38%,#1d4068 0%,#10274a 42%,#0a1729 100%);color:var(--foam);overflow:hidden;padding:0}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(78vh,640px);padding-top:64px;padding-bottom:64px}
 .hero h1{font-size:clamp(44px,7vw,80px);margin-bottom:18px}
 .hero p.lead{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:0 0 26px;color:#d9d8d2}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.links a,.links span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ffffff40;border-radius:999px;text-decoration:none;font-size:15px;background:#12121180}
+.links a,.links span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ffffff40;border-radius:999px;text-decoration:none;font-size:15px;background:#0a172980}
 .links a:hover{border-color:var(--teal)}
-.links .cta{background:var(--coral);border-color:var(--coral);color:#ffffff;font-weight:600}
+.links .cta{background:var(--foam);border-color:var(--foam);color:var(--deep);font-weight:600}
 .links .todo{color:#e8a29a;border-color:#c23b2e80;border-style:dashed}
 .where{margin-top:22px;font-size:15px;color:#b3b2ab}
+.flowcap{position:absolute;right:clamp(18px,4vw,40px);bottom:16px;max-width:42ch;margin:0;font-size:13px;line-height:1.45;color:#9fb6d0;text-align:right}
+@media(max-width:760px){.flowcap{position:static;text-align:left;padding:0 18px 20px}}
+
 .photo{justify-self:center;width:min(300px,70vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #ffffff26;display:block}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.photo{width:180px;grid-row:1}}
 </style>
@@ -72,6 +75,7 @@ nav a:hover{background:#ffffff14}
     </div>
     <img class="photo" src="photo.jpg" alt="Mehrnoush Kharghani" width="640" height="640">
   </div>
+  <p class="flowcap">Background: tracer particles carried by a drifting field of ocean-like vortices, a small live version of Lagrangian particle tracking.</p>
 </header>
 
 <style>
@@ -205,10 +209,28 @@ h3.sub{margin:40px 0 4px;font-size:15px;color:var(--mute);font-weight:500}
 </div></section>
 
 <style>
+.outside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px);align-items:center}
+.outside img{width:100%;max-width:420px;height:auto;border-radius:6px;display:block;justify-self:center}
+.outside p{margin:0 0 14px;max-width:60ch}
+.outside small{color:var(--mute);font-size:14px}
+@media(max-width:760px){.outside{grid-template-columns:1fr}}
+</style>
+<section id="outside"><div class="wrap">
+  <div class="outside">
+    <img src="outside.jpg" alt="Mehrnoush sitting on the rim above Horseshoe Bend, Arizona" width="480" height="640" loading="lazy">
+    <div>
+      <h2>Outside the lab</h2>
+      <p>When I'm not running particles through ocean models, I'm usually outdoors. I love hiking and exploring national parks, especially the canyons and red rock country of the American Southwest.</p>
+      <small>Horseshoe Bend, Arizona</small>
+    </div>
+  </div>
+</div></section>
+
+<style>
 .contact{background:var(--deep);color:var(--foam)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
-.contact p{color:#c4c3bc;max-width:52ch;margin:0}
-footer{background:var(--deep);color:#8a8983;font-size:14px;border-top:1px solid #ffffff14}
+.contact p{color:#bccbdc;max-width:52ch;margin:0}
+footer{background:var(--deep);color:#8fa3bb;font-size:14px;border-top:1px solid #ffffff14}
 footer .wrap{padding-top:18px;padding-bottom:18px}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 </style>
@@ -252,11 +274,11 @@ function size(){
 function step(t,fast){
   ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-out';
   ctx.fillStyle='rgba(0,0,0,'+(fast?.012:.045)+')';ctx.fillRect(0,0,W,H);
-  ctx.globalCompositeOperation='source-over';ctx.lineWidth=1.1;
+  ctx.globalCompositeOperation='source-over';ctx.lineWidth=.9;
   for(const p of parts){
     const[u,v]=vel(p.x,p.y,t),k=1.6,nx=p.x+u*k,ny=p.y+v*k;
     const fade=Math.min(1,p.age/30,(p.life-p.age)/30);
-    ctx.strokeStyle=`rgba(${p.hot?'194,59,46':'236,234,226'},${.55*fade})`;
+    ctx.strokeStyle=`rgba(${p.hot?'255,255,255':'190,214,240'},${(p.hot?.7:.42)*fade})`;
     ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
     p.x=nx;p.y=ny;p.age++;
     if(p.age>p.life||p.x<-5||p.x>W+5||p.y<-5||p.y>H+5){spawn(p);p.hot=Math.random()<.04}

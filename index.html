@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehrnoush Kharghani</title>
+<meta name="claude:search" content="A personal academic homepage for a PhD researcher in computational physical oceanography. It has an animated hero of particles drifting through ocean eddies, then sections for about, research, publications, education, tools and contact. Similar to an academic portfolio or faculty-style personal website.">
+<meta name="description" content="Mehrnoush Kharghani — PhD candidate in computational physical oceanography at the University of Rochester. Multiscale ocean transport, coarse-graining, Lagrangian particle tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#1d1d1b;--deep:#121211;--foam:#f4f3ef;--teal:#6b6a64;--coral:#c23b2e;--bg:light-dark(#ffffff,#161615);--alt:light-dark(#f5f5f2,#1e1e1c);--ink:light-dark(#1a1a18,#ecebe6);--mute:light-dark(#5c5b56,#a8a7a0);--line:light-dark(#e2e1dc,#2f2f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:28px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.3}
+a{color:inherit;text-decoration-color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.todo{border-bottom:1.5px dashed var(--coral);color:var(--coral)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--coral);color:#ffffff;font-size:13.5px;text-align:center;padding:6px 12px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);color:var(--foam)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:"Source Serif 4",serif;font-weight:600;font-size:21px}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:inline-block;padding:10px 12px;text-decoration:none;border-radius:6px;font-size:15px}
+nav a:hover{background:#ffffff14}
+</style>
+<nav><div class="wrap"><b>Mehrnoush Kharghani</b><ul><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<style>
+.hero{position:relative;background:var(--deep);color:var(--foam);overflow:hidden;padding:0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(78vh,640px);padding-top:64px;padding-bottom:64px}
+.hero h1{font-size:clamp(44px,7vw,80px);margin-bottom:18px}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:0 0 26px;color:#d9d8d2}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.links a,.links span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ffffff40;border-radius:999px;text-decoration:none;font-size:15px;background:#12121180}
+.links a:hover{border-color:var(--teal)}
+.links .cta{background:var(--coral);border-color:var(--coral);color:#ffffff;font-weight:600}
+.links .todo{color:#e8a29a;border-color:#c23b2e80;border-style:dashed}
+.where{margin-top:22px;font-size:15px;color:#b3b2ab}
+.photo{justify-self:center;width:min(300px,70vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #ffffff26;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.photo{width:180px;grid-row:1}}
+</style>
+<header class="hero" id="top">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Mehrnoush Kharghani</h1>
+      <p class="lead">I study how the ocean moves heat, tracers and energy across scales — from mesoscale eddies down to the coastline.</p>
+      <ul class="links">
+        <li><a class="cta" href="#cv">CV</a></li>
+        <li><a href="mailto:mkharagh@ur.rochester.edu">mkharagh@ur.rochester.edu</a></li>
+        <li><a href="https://github.com/Mehrnoushkh">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=Yz5LCCYAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0003-4402-7208">ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/mehrnoush-kharghani-04b690144/">LinkedIn</a></li>
+      </ul>
+      <p class="where">PhD candidate · Mechanical Engineering · University of Rochester, NY</p>
+    </div>
+    <img class="photo" src="photo.jpg" alt="Mehrnoush Kharghani" width="640" height="640">
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about p{margin:0 0 16px;max-width:66ch}
+.facts{background:var(--alt);border-radius:14px;padding:26px;display:grid;gap:18px}
+.facts div{display:grid;gap:2px}
+.facts small{color:var(--mute);font-size:13.5px}
+.facts span{font-weight:500}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I'm a PhD candidate in Mechanical Engineering at the University of Rochester, where I work in the <a href="https://www.complexflowgroup.com/">Complex Flow Group</a> with Hussein Aluie. My research sits under one umbrella: <strong>scale analysis</strong> — looking at the ocean through the lens of coarse-graining to ask which scales of motion carry heat, tracers and kinetic energy, and how they exchange it.</p>
+      <p>Most of my PhD has gone into Lagrangian particle tracking: building and running particle-tracking tools on high-resolution ocean data to compare Lagrangian and Eulerian views of transport across scales. Working with Alistair Adcroft on the sea-surface temperature spectrum led to a second line of work, a harmonic-extension method that makes multiscale analysis well-behaved next to coastlines and other complex boundaries.</p>
+      <p>I come to oceanography from engineering. Before Rochester I studied mechanical and aerospace engineering in Iran, working on computational fluid dynamics and turbulence in accelerated wall-bounded flows. I expect to finish my PhD in August 2027 and am looking for postdoctoral and research positions in physical oceanography and climate.</p>
+    </div>
+    <div class="facts">
+      <div><small>Group</small><span><a href="https://www.complexflowgroup.com/">Complex Flow Group</a>, University of Rochester</span></div>
+      <div><small>Interests</small><span>Ocean turbulence · multiscale transport · Lagrangian and Eulerian methods · coarse-graining · boundary treatment</span></div>
+      <div><small>Computing</small><span>Python (Xarray, Dask), C++, Fortran, MATLAB · MPI and SLURM on TACC Stampede3 · FlowSieve · PyTorch</span></div>
+      <div><small>Currently</small><span>Open to postdoctoral and research positions starting September 2027</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#research{background:var(--alt)}
+.proj{display:grid;gap:18px}
+.card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;background:var(--bg);border-radius:14px;padding:clamp(20px,3vw,30px);align-items:start}
+.card svg{width:100%;height:auto;border-radius:10px;background:var(--sea)}
+.card p{margin:0 0 10px;max-width:72ch}
+.card .tag{font-size:14px;color:var(--mute)}
+.main{outline:2px solid var(--teal);outline-offset:-2px}
+@media(max-width:620px){.card{grid-template-columns:1fr}.card svg{max-width:220px}}
+</style>
+<section id="research"><div class="wrap">
+  <h2>Research</h2>
+  <div class="proj">
+    <article class="card main">
+      <svg viewBox="0 0 150 110" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M10 80 C40 20 70 100 95 50 S140 30 140 70" stroke="#e6e4dc"/><path d="M12 60 C45 10 75 85 100 35 S135 20 142 50" stroke="#e6e4dc" opacity=".55"/><path d="M8 95 C38 45 72 110 92 70 S130 55 140 88" stroke="#e6e4dc" opacity=".35"/></g><g fill="#c23b2e"><circle cx="140" cy="70" r="3.5"/><circle cx="142" cy="50" r="3"/><circle cx="140" cy="88" r="2.6"/></g></svg>
+      <div>
+        <h3>Mesoscale eddy transport across scales</h3>
+        <p>I quantify how energy and tracers move between scales of ocean motion, combining Lagrangian particle tracking with Eulerian coarse-graining of ocean models and satellite data. Comparing the two pictures, following the water versus watching from a fixed grid, shows where they agree and where eddy transport depends on how it is measured. I also mentored an undergraduate researcher on Lagrangian dispersion in the Gulf Stream region.</p>
+        <p class="tag">Main PhD project · 2022–present · Manuscript in preparation</p>
+      </div>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 150 110" aria-hidden="true"><path d="M0 0H62C70 20 54 38 66 55S60 90 70 110H0Z" fill="#77766f"/><g fill="none" stroke="#e6e4dc" stroke-width="1.4"><path d="M150 18C110 18 90 22 74 28"/><path d="M150 40C112 40 92 44 72 50"/><path d="M150 62C112 62 92 66 74 72"/><path d="M150 84C112 84 92 88 76 94"/></g><g fill="none" stroke="#c23b2e" stroke-width="1.4" stroke-dasharray="3 3"><path d="M74 28C50 30 30 34 0 36"/><path d="M72 50C48 52 28 56 0 58"/><path d="M74 72C50 74 30 78 0 80"/></g></svg>
+      <div>
+        <h3>Harmonic extension for multiscale analysis near boundaries</h3>
+        <p>Filtering and spectral analysis struggle where the ocean meets land. I formulated a Laplace boundary-value method that extends ocean fields smoothly over land, so that global spectra and coarse-graining can be computed without boundary artifacts. The work, with Ben Storer, Alistair Adcroft and Hussein Aluie, grew out of a study of the sea-surface temperature spectrum.</p>
+        <p class="tag">2023–2025 · In revision, <em>JAMES</em> · <a href="https://arxiv.org/abs/2512.03051">arXiv:2512.03051</a></p>
+      </div>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 150 110" aria-hidden="true"><g fill="none" stroke-width="1.6"><circle cx="50" cy="55" r="30" stroke="#e6e4dc"/><circle cx="50" cy="55" r="18" stroke="#e6e4dc" opacity=".6"/><circle cx="50" cy="55" r="7" stroke="#e6e4dc" opacity=".4"/><path d="M95 20l40 15M95 45l40 15M95 70l40 15" stroke="#c23b2e"/></g></svg>
+      <div>
+        <h3>Faster Helmholtz decomposition of global ocean flow</h3>
+        <p>Splitting the ocean's surface flow into rotational and divergent parts on the sphere requires an expensive iterative solve. I built the data pipeline, computing surface geostrophic velocity from four years of daily GLORYS sea-surface height at 1/12° with an equatorial formulation and coastal-artifact treatment, and decomposing it with FlowSieve on TACC Stampede3. On top of this, a neural network supplies initial guesses for the streamfunction and velocity potential to speed up the solver's convergence.</p>
+        <p class="tag">2025–present · <a href="https://github.com/Mehrnoushkh/Geostrophic_Velocity_calculation">Pipeline code on GitHub</a></p>
+      </div>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 150 110" aria-hidden="true"><g><rect x="12" y="25" width="56" height="56" fill="#2e2e2b" stroke="#e6e4dc"/><g fill="#e6e4dc"><rect x="12" y="25" width="28" height="28" opacity=".35"/><rect x="40" y="53" width="28" height="28" opacity=".7"/></g><path d="M74 53h14" stroke="#c23b2e" stroke-width="2"/><rect x="92" y="25" width="56" height="56" fill="#2e2e2b" stroke="#e6e4dc"/><g fill="#e6e4dc"><rect x="92" y="25" width="14" height="14" opacity=".3"/><rect x="106" y="39" width="14" height="14" opacity=".6"/><rect x="120" y="53" width="14" height="14" opacity=".45"/><rect x="134" y="67" width="14" height="14" opacity=".8"/></g></g></svg>
+      <div>
+        <h3>Subgrid-scale sea-surface temperature variability</h3>
+        <p>How much small-scale SST variance is hidden inside a coarse grid cell? Using C3S satellite SST at 0.05° coarsened to 0.1° and 0.4°, I train convolutional networks to reconstruct the subgrid variance, compare them with physics-informed estimates, and measure how the treatment of coastlines changes the accuracy.</p>
+        <p class="tag">2025–present</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.pubs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pubs li{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px}
+.pubs li:last-child{border-bottom:1px solid var(--line)}
+.pubs .yr{font-family:"Source Serif 4",serif;font-size:24px;color:var(--teal)}
+.pubs .t{font-weight:600}
+.pubs .m{color:var(--mute);font-size:15px}
+h3.sub{margin:40px 0 4px;font-size:15px;color:var(--mute);font-weight:500}
+@media(max-width:560px){.pubs li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="publications"><div class="wrap">
+  <h2>Publications &amp; presentations</h2>
+  <h3 class="sub">Papers and preprints</h3>
+  <ul class="pubs">
+    <li><span class="yr">2025</span><div><div><strong>Kharghani, M.</strong>, Storer, B. A., Adcroft, A., &amp; Aluie, H.</div><div class="t">Harmonic Extension for Multiscale Analysis and Modeling Near Boundaries, with an Ocean Application</div><div class="m">Preprint, <a href="https://arxiv.org/abs/2512.03051">arXiv:2512.03051</a> · in revision at <em>Journal of Advances in Modeling Earth Systems</em></div></div></li>
+    <li><span class="yr">2022</span><div><div><strong>Kharghani, M.</strong>, et al.</div><div class="t">Turbulent transient boundary layer over a flat plate</div><div class="m"><em>Ocean Engineering</em></div></div></li>
+    <li><span class="yr">2022</span><div><div><strong>Kharghani, M.</strong>, &amp; Pasandideh-Fard, M.</div><div class="t">Turbulence structures in accelerated flow over a flat plate with non-zero pressure gradient</div><div class="m"><em>Journal of Applied Fluid Mechanics</em>, 15(2), 311–324</div></div></li>
+  </ul>
+  <h3 class="sub">Conference presentations</h3>
+  <ul class="pubs">
+    <li><span class="yr">2026</span><div><div class="t">A Well-Posed Extension for Multiscale Analysis on Ocean Fields Near Complex Boundaries</div><div class="m">AGU Fall Meeting, San Francisco, December 2026 · Poster OS51C-1140</div></div></li>
+    <li><span class="yr">2023–25</span><div><div class="t">Mass Transport by Oceanic Mesoscale Eddies</div><div class="m">APS Division of Fluid Dynamics Meeting (2023, 2024, 2025) · AGU Ocean Sciences Meeting (2024)</div></div></li>
+  </ul>
+</div></section>
+
+<style>
+#cv{background:var(--alt)}
+.cvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.step{background:var(--bg);border-radius:14px;padding:24px;border-top:4px solid var(--teal)}
+.step small{color:var(--mute);font-size:14px}
+.step p{margin:6px 0 0}
+.dl{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dl a,.dl span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--sea);color:var(--foam);text-decoration:none;font-weight:600}
+.dl .todo{background:transparent;color:var(--coral);border:1.5px dashed var(--coral);font-weight:500}
+</style>
+<section id="cv"><div class="wrap">
+  <h2>Education</h2>
+  <div class="cvgrid">
+    <div class="step"><small>Expected August 2027</small><h3>Ph.D., Mechanical Engineering</h3><p>University of Rochester, NY<br>Advisor: Hussein Aluie<br>Dissertation: Physics-Based and Data-Driven Methods for Characterizing Ocean Circulation and Transport</p></div>
+    <div class="step"><small>2023</small><h3>M.Sc., Mechanical Engineering</h3><p>University of Rochester, NY</p></div>
+    <div class="step"><small>2019</small><h3>M.Sc., Aerospace Engineering (Aerodynamics)</h3><p>Ferdowsi University of Mashhad, Iran</p></div>
+    <div class="step"><small>2016</small><h3>B.Sc., Mechanical Engineering</h3><p>Semnan University, Iran</p></div>
+  </div>
+  <h2 style="margin-top:64px">Visits, schools &amp; teaching</h2>
+  <ul class="pubs">
+    <li><span class="yr">Upcoming</span><div><div class="t">Visiting researcher, Courant Institute of Mathematical Sciences, NYU</div><div class="m">Host: Alistair Adcroft (upcoming)</div></div></li>
+    <li><span class="yr">2026</span><div><div class="t">Program participant, Physics and Mathematics of Turbulence in Different Media</div><div class="m">Simons Center for Geometry and Physics, Stony Brook University</div></div></li>
+    <li><span class="yr">2025</span><div><div class="t">Boundary &amp; Singularity in Fluid Mechanics Winter School</div><div class="m">Simons Center for Geometry and Physics · funded participant</div></div></li>
+    <li><span class="yr">2025</span><div><div class="t">DCMIP Summer School</div><div class="m">National Center for Atmospheric Research (NCAR) · funded participant</div></div></li>
+    <li><span class="yr">2023</span><div><div class="t">Ocean HackWeek</div><div class="m">University of Washington · participant with award support</div></div></li>
+    <li><span class="yr">2018–22</span><div><div class="t">Teaching assistant</div><div class="m">University of Rochester: Fluid Mechanics, Solid Mechanics, Statistics (2022) · Ferdowsi University of Mashhad: Aerodynamics, Viscous Flow, Fluid Mechanics (2018–2020)</div></div></li>
+    <li><span class="yr">Review</span><div><div class="t">Peer reviewer</div><div class="m"><em>Journal of Applied Fluid Mechanics</em>, <em>Medical Engineering &amp; Physics</em></div></div></li>
+  </ul>
+  <div class="dl"><a href="cv.pdf">Download full CV (PDF)</a></div>
+</div></section>
+
+<style>
+.contact{background:var(--deep);color:var(--foam)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact p{color:#c4c3bc;max-width:52ch;margin:0}
+footer{background:var(--deep);color:#8a8983;font-size:14px;border-top:1px solid #ffffff14}
+footer .wrap{padding-top:18px;padding-bottom:18px}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2 style="margin-bottom:16px">Get in touch</h2>
+    <p>I'm happy to talk about multiscale ocean dynamics, Lagrangian methods or collaboration, and I'm currently looking for my next position.</p>
+  </div>
+  <ul class="links">
+    <li><a href="mailto:mkharagh@ur.rochester.edu">mkharagh@ur.rochester.edu</a></li>
+    <li><a href="https://github.com/Mehrnoushkh">github.com/Mehrnoushkh</a></li>
+    <li><a href="https://scholar.google.com/citations?user=Yz5LCCYAAAAJ">Google Scholar</a></li>
+    <li><a href="https://www.linkedin.com/in/mehrnoush-kharghani-04b690144/">LinkedIn</a></li>
+  </ul>
+</div></section>
+<footer><div class="wrap">© 2026 Mehrnoush Kharghani · Rochester, New York</div></footer>
+
+<script>
+{
+const cv=document.getElementById('flow'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,parts=[];
+const vort=[[.62,.35,1.1,.13],[.82,.7,-.9,.11],[.42,.75,.8,.1],[.25,.3,-.7,.12],[.95,.2,.6,.09],[.7,.95,.5,.1]];
+function vel(x,y,t){
+  let u=.12,v=0;
+  for(const[a,b,g,s]of vort){
+    const cx=(a+.03*Math.sin(t*.0002+g))*W,cy=(b+.03*Math.cos(t*.00017+a*9))*H,r0=s*Math.max(W,H);
+    const dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy+1,f=g*r0*(1-Math.exp(-r2/(r0*r0)))/r2;
+    u+=-f*dy;v+=f*dx;
+  }
+  return[u,v];
+}
+function spawn(p){p.x=Math.random()*W;p.y=Math.random()*H;p.age=0;p.life=200+Math.random()*300;return p}
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(1400,W*H/450));parts=Array.from({length:n},()=>spawn({}));
+  ctx.fillStyle='#1d1d1b';ctx.globalAlpha=0;
+  if(still)for(let i=0;i<260;i++)step(i*16,true);
+}
+function step(t,fast){
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-out';
+  ctx.fillStyle='rgba(0,0,0,'+(fast?.012:.045)+')';ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='source-over';ctx.lineWidth=1.1;
+  for(const p of parts){
+    const[u,v]=vel(p.x,p.y,t),k=1.6,nx=p.x+u*k,ny=p.y+v*k;
+    const fade=Math.min(1,p.age/30,(p.life-p.age)/30);
+    ctx.strokeStyle=`rgba(${p.hot?'194,59,46':'236,234,226'},${.55*fade})`;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
+    p.x=nx;p.y=ny;p.age++;
+    if(p.age>p.life||p.x<-5||p.x>W+5||p.y<-5||p.y>H+5){spawn(p);p.hot=Math.random()<.04}
+  }
+}
+const ro=new ResizeObserver(size);ro.observe(cv);
+if(!still){const loop=t=>{step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
